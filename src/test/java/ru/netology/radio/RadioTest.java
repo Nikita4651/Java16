@@ -17,14 +17,14 @@ class RadioTest {
     void shouldNotSetInvalidStationBelowZero() {
         Radio radio = new Radio();
         radio.setCurrentStation(-1);
-        assertEquals(0, radio.getCurrentStation()); // по умолчанию 0
+        assertEquals(0, radio.getCurrentStation());
     }
 
     @Test
     void shouldNotSetInvalidStationAboveNine() {
         Radio radio = new Radio();
         radio.setCurrentStation(10);
-        assertEquals(0, radio.getCurrentStation()); // по умолчанию 0
+        assertEquals(0, radio.getCurrentStation());
     }
 
     @Test
@@ -95,13 +95,13 @@ class RadioTest {
     void shouldNotSetVolumeBelowMinimum() {
         Radio radio = new Radio();
         radio.setCurrentVolume(-1);
-        assertEquals(0, radio.getCurrentVolume()); // по умолчанию 0
+        assertEquals(0, radio.getCurrentVolume());
     }
 
     @Test
     void shouldNotSetVolumeAboveMaximum() {
         Radio radio = new Radio();
         radio.setCurrentVolume(101);
-        assertEquals(0, radio.getCurrentVolume()); // по умолчанию 0
+        assertEquals(0, radio.getCurrentVolume());
     }
 }
