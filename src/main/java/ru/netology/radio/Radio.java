@@ -1,78 +1,75 @@
 package ru.netology.radio;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class Radio {
     private int currentStation;
     private int currentVolume;
     private final int totalStations;
 
-
+    // Конструктор по умолчанию (10 станций)
     public Radio() {
         this.totalStations = 10;
         this.currentStation = 0;
         this.currentVolume = 0;
     }
 
-    public Radio(int totalStations) {
-        if (totalStations <= 0) {
-            throw new IllegalArgumentException();
+
+        public Radio(int totalStations) {
+            if (totalStations <= 0) {
+                throw new IllegalArgumentException();
+            }
+            this.totalStations = totalStations;
+            this.currentStation = 0;
+            this.currentVolume = 0;
         }
-        this.totalStations = totalStations;
-        this.currentStation = 0;
-        this.currentVolume = 0;
-    }
 
-    public int getTotalStations() {
-        return totalStations;
-    }
 
-    public int getCurrentStation() {
-        return currentStation;
-    }
-
-    public int getCurrentVolume() {
-        return currentVolume;
-    }
-
-    public void setCurrentStation(int station) {
-        if (station >= 0 && station <= totalStations) {
-            this.currentStation = station;
+        public void setCurrentStation(int station) {
+            if (station >= 0 && station <= totalStations) {
+                this.currentStation = station;
+            }
         }
-    }
 
-    public void next() {
-        if (currentStation == totalStations - 1) {
-            currentStation = 0;
-        } else {
-            currentStation++;
+        public void next() {
+            if (currentStation == totalStations - 1) {
+                currentStation = 0;
+            } else {
+                currentStation++;
+            }
         }
-    }
 
-    public void prev() {
-        if (currentStation == 0) {
-            currentStation = totalStations - 1;
-        } else {
-            currentStation--;
+        public void prev() {
+            if (currentStation == 0) {
+                currentStation = totalStations - 1;
+            } else {
+                currentStation--;
+            }
         }
-    }
 
-    public void setCurrentVolume(int volume) {
-        if (volume >= 0 && volume <= 100) {
-            this.currentVolume = volume;
+        public void setCurrentVolume(int volume) {
+            if (volume >= 0 && volume <= 100) {
+                this.currentVolume = volume;
+            }
         }
-    }
 
-    public void increaseVolume() {
-        if (currentVolume < 100) {
-            currentVolume++;
+        public void increaseVolume() {
+            if (currentVolume < 100) {
+                currentVolume++;
+            }
+        }
+
+        public void decreaseVolume() {
+            if (currentVolume > 0) {
+                currentVolume--;
+            }
         }
     }
 
-    public void decreaseVolume() {
-        if (currentVolume > 0) {
-            currentVolume--;
-        }
-    }
-}
+
 
 
 // Тест дизайн
